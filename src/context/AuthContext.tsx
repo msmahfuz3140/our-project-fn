@@ -147,7 +147,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user,
         token,
         isLoading,
-        isAuthenticated: !!user && user.isActive !== false && (user.isEmailVerified || user.isPhoneVerified),
+        isAuthenticated: !!user && user.isActive !== false,
         login,
         register,
         verifyOtp,

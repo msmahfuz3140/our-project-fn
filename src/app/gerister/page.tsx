@@ -87,9 +87,13 @@ export default function RegisterPage() {
         turnstileToken
       });
 
-      // Account is created but inactive until the emailed OTP is verified.
-      const target = result?.verificationTarget || email.trim().toLowerCase();
-      router.push(`/verify-otp?target=${encodeURIComponent(target)}&purpose=REGISTRATION`);
+      if (result?.requiresVerification) {
+        const target = result?.verificationTarget || email.trim().toLowerCase();
+        router.push(`/verify-otp?target=${encodeURIComponent(target)}&purpose=REGISTRATION`);
+        return;
+      }
+
+      router.push('/dashboard');
     } catch (err: any) {
       setError(err?.message || 'Registration failed. Please check your information and try again.');
       turnstileRef.current?.reset();
@@ -128,7 +132,7 @@ export default function RegisterPage() {
           Create Member Account
         </h1>
         <p className="mt-1 text-sm text-slate-400">
-          Create your account with a referral code and verify your email to get started
+          Create your account with a referral code to get started
         </p>
       </div>
 
@@ -257,7 +261,7 @@ export default function RegisterPage() {
             ) : (
               <>
                 <Sparkles className="h-4 w-4 fill-black" />
-                Create Account &amp; Verify Email
+                Create Account
                 <ArrowRight className="h-4 w-4" />
               </>
             )}
@@ -275,7 +279,7 @@ export default function RegisterPage() {
 
         <div className="mt-4 flex items-center justify-center gap-2 text-[11px] text-slate-500">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-          <span>Email verification required • Referral code mandatory</span>
+          <span>Instant account activation • Referral code mandatory</span>
         </div>
       </div>
     </div>
