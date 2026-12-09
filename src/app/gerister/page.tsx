@@ -66,11 +66,6 @@ export default function RegisterPage() {
       return;
     }
 
-    if (!referralCode.trim()) {
-      setError('Please enter a valid referral code.');
-      return;
-    }
-
     if (!turnstileToken) {
       setError('Please complete the security CAPTCHA verification');
       return;
@@ -79,11 +74,12 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
+      const cleanReferralCode = referralCode.trim().toUpperCase();
       const result = await register({
         name: name.trim() || 'Member',
         email: email.trim().toLowerCase(),
         password,
-        referralCode: referralCode.trim().toUpperCase(),
+        referralCode: cleanReferralCode || undefined,
         turnstileToken
       });
 
@@ -132,7 +128,7 @@ export default function RegisterPage() {
           Create Member Account
         </h1>
         <p className="mt-1 text-sm text-slate-400">
-          Create your account with a referral code to get started
+          Create your account to get started
         </p>
       </div>
 
@@ -223,7 +219,7 @@ export default function RegisterPage() {
 
           <div>
             <label className="block font-display text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Referral Code <span className="text-[10px] text-rose-400 font-normal">(Required)</span>
+              Referral Code <span className="text-[10px] text-slate-500 font-normal">(Optional)</span>
             </label>
             <div className="relative">
               <Gift className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
@@ -231,14 +227,12 @@ export default function RegisterPage() {
                 type="text"
                 value={referralCode}
                 onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                placeholder="ENTER REFERRAL CODE"
+                placeholder="ENTER REFERRAL CODE (OPTIONAL)"
                 className="w-full rounded-lg border border-white/10 bg-black/40 pl-10 pr-4 py-2.5 text-sm uppercase text-white placeholder-slate-600 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition-colors"
-                required
-                minLength={3}
               />
             </div>
             <p className="mt-1 text-[10px] text-slate-500">
-              A valid referral code from an existing member is required to register.
+              Have a referral code from an existing member? Enter it to credit them. Optional.
             </p>
           </div>
 
@@ -279,7 +273,7 @@ export default function RegisterPage() {
 
         <div className="mt-4 flex items-center justify-center gap-2 text-[11px] text-slate-500">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-          <span>Instant account activation • Referral code mandatory</span>
+          <span>Instant account activation • Referral code optional</span>
         </div>
       </div>
     </div>

@@ -70,7 +70,7 @@ export default function ReferralPolicyPage() {
                 3. Attribution Tracking &amp; Order Snapshots
               </h2>
               <p>
-                A valid referral code is required at registration. Before any account is created, the backend resolves the code to an active eligible member, rejects invalid or disabled codes, and permanently stores the referrer&apos;s database user ID on the new account. The relationship cannot be changed later. When the referred member makes an eligible verified purchase, the purchase record snapshots the applicable referrer, commission type, rate and commissionable amount. Integer-cent arithmetic is used for all commission and wallet calculations.
+                Referral codes are optional at registration. If a code is supplied, the backend resolves it before any account is created, rejects invalid or disabled codes, and permanently stores the referrer&apos;s database user ID on the new account. The relationship cannot be changed later. When the referred member makes an eligible verified purchase, the purchase record snapshots the applicable referrer, commission type, rate and commissionable amount. Integer-cent arithmetic is used for all commission and wallet calculations.
               </p>
             </section>
 

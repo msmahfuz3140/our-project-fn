@@ -9,7 +9,7 @@ export function HowItWorks() {
       tint: 'border-amber-500/25 bg-amber-500/10 text-amber-300',
       line: 'from-amber-400/70',
       title: 'Create your account',
-      desc: 'Register with your email and a referral code from an existing member.'
+      desc: 'Register with your email. A referral code from an existing member is optional.'
     },
     {
       num: '02',
